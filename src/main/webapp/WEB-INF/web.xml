@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         metadata-complete="false"
+         version="6.1">
+    <display-name>Messenger</display-name>
+
+    <servlet>
+        <servlet-name>UserServlet</servlet-name>
+        <servlet-class>by.it_academy.jd2.mk_jd2_111_25_7.servlet.UserServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>UserServlet</servlet-name>
+        <url-pattern>/api/user</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>LoginServlet</servlet-name>
+        <servlet-class>by.it_academy.jd2.mk_jd2_111_25_7.servlet.LoginServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>LoginServlet</servlet-name>
+        <url-pattern>/api/login</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>MessageServlet</servlet-name>
+        <servlet-class>by.it_academy.jd2.mk_jd2_111_25_7.servlet.MessageServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>MessageServlet</servlet-name>
+        <url-pattern>/api/message</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>AdminStatisticsServlet</servlet-name>
+        <servlet-class>by.it_academy.jd2.mk_jd2_111_25_7.servlet.AdminStatisticServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AdminStatisticsServlet</servlet-name>
+        <url-pattern>/api/admin/statistics</url-pattern>
+    </servlet-mapping>
+
+    <welcome-file-list>
+        <welcome-file>ui/index.jsp</welcome-file>
+    </welcome-file-list>
+
+</web-app>
