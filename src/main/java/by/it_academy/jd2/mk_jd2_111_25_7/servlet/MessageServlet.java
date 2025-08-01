@@ -1,8 +1,11 @@
 package by.it_academy.jd2.mk_jd2_111_25_7.servlet;
 
-import by.it_academy.jd2.mk_jd2_111_25_7.model.Message;
-import by.it_academy.jd2.mk_jd2_111_25_7.model.User;
+import by.it_academy.jd2.mk_jd2_111_25_7.core.ContextFactory;
+import by.it_academy.jd2.mk_jd2_111_25_7.core.model.Message;
+import by.it_academy.jd2.mk_jd2_111_25_7.core.model.User;
+import by.it_academy.jd2.mk_jd2_111_25_7.repository.api.IMessageRepository;
 import by.it_academy.jd2.mk_jd2_111_25_7.service.MessageService;
+import by.it_academy.jd2.mk_jd2_111_25_7.service.api.IMessageService;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -14,6 +17,8 @@ import java.util.List;
 //@WebServlet("/api/message")
 public class MessageServlet extends HttpServlet {
 
+    private final IMessageService messageService = ContextFactory.getBean(MessageService.class);
+
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
         User user = (User) req.getSession().getAttribute("user");
@@ -22,7 +27,7 @@ public class MessageServlet extends HttpServlet {
             return;
         }
         try {
-            List<Message> messages = MessageService.getInstance().getForUser(user.getLogin());
+            List<Message> messages = messageService.getForUser(user.getLogin());
             req.setAttribute("messages", messages);
             req.getRequestDispatcher("/ui/user/chats.jsp").forward(req, resp);
         } catch (Exception e) {
@@ -45,7 +50,7 @@ public class MessageServlet extends HttpServlet {
                     .setText(text)
                     .setSentAt(LocalDateTime.now())
                     .build();
-            MessageService.getInstance().sendMessage(msg);
+            messageService.sendMessage(msg);
             resp.sendRedirect(req.getContextPath() + "/ui/user/message.jsp?success=1");
         } catch (Exception e) {
             resp.sendError(500, "Ошибка отправки сообщения: " + e.getMessage());

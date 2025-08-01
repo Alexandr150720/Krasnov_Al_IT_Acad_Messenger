@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+		https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+
+    <bean id="dataSource" class="com.mchange.v2.c3p0.ComboPooledDataSource">
+        <property name="driverClass" value="org.postgresql.Driver"/>
+        <property name="jdbcUrl" value="jdbc:postgresql://localhost:5432/messenger"/>
+        <property name="user" value="postgres"/>
+        <property name="password" value="postgres"/>
+    </bean>
+
+    <bean id="messageRepository" class="by.it_academy.jd2.mk_jd2_111_25_7.repository.MessageRepository">
+        <constructor-arg name="dataSource" ref="dataSource"/>
+    </bean>
+
+    <bean id="userRepository" class="by.it_academy.jd2.mk_jd2_111_25_7.repository.UserRepository">
+        <constructor-arg name="dataSource" ref="dataSource"/>
+    </bean>
+
+    <bean id="userService" class="by.it_academy.jd2.mk_jd2_111_25_7.service.UserService">
+        <constructor-arg name="userRepository" ref="userRepository"/>
+    </bean>
+
+    <bean id="messageService" class="by.it_academy.jd2.mk_jd2_111_25_7.service.MessageService">
+        <constructor-arg name="messageRepository" ref="messageRepository"/>
+    </bean>
+
+    <bean id="statisticService" class="by.it_academy.jd2.mk_jd2_111_25_7.service.StatisticService">
+        <constructor-arg name="userService" ref="userService"/>
+        <constructor-arg name="messageService" ref="messageService"/>
+    </bean>
+
+</beans>

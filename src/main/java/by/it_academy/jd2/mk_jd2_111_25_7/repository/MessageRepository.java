@@ -1,9 +1,11 @@
 package by.it_academy.jd2.mk_jd2_111_25_7.repository;
 
-import by.it_academy.jd2.mk_jd2_111_25_7.connection.DataSource;
-import by.it_academy.jd2.mk_jd2_111_25_7.model.Message;
+//import by.it_academy.jd2.mk_jd2_111_25_7.connection.DataSource;
+import by.it_academy.jd2.mk_jd2_111_25_7.core.model.Message;
 import by.it_academy.jd2.mk_jd2_111_25_7.repository.api.IMessageRepository;
+import com.mchange.v2.c3p0.ComboPooledDataSource;
 
+import javax.sql.DataSource;
 import java.beans.PropertyVetoException;
 import java.sql.*;
 import java.time.LocalDateTime;
@@ -12,9 +14,15 @@ import java.util.List;
 
 public class MessageRepository implements IMessageRepository {
 
-    public boolean save(Message msg) throws SQLException, PropertyVetoException {
+    private final DataSource dataSource;
+
+    public MessageRepository(ComboPooledDataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    public boolean save(Message msg) throws SQLException {
         String sql = "INSERT INTO messenger.messages (sent_at, sender, recipient, text) VALUES (?, ?, ?, ?)";
-        try (Connection conn = DataSource.getInstance().getConnection();
+        try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             Timestamp tsSentAt = Timestamp.valueOf(msg.getSentAt());
             ps.setTimestamp(1, tsSentAt);
@@ -26,11 +34,11 @@ public class MessageRepository implements IMessageRepository {
         }
     }
 
-    public List<Message> getForUser(String login) throws PropertyVetoException, SQLException {
+    public List<Message> getForUser(String login) throws SQLException {
         String sql = "SELECT * FROM messenger.messages WHERE recipient = ? ORDER BY sent_at DESC";
         List<Message> messages = new ArrayList<>();
 
-        try (Connection conn = DataSource.getInstance().getConnection();
+        try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, login);
 
@@ -51,9 +59,9 @@ public class MessageRepository implements IMessageRepository {
         return messages;
     }
 
-    public int countMessages() throws PropertyVetoException, SQLException {
+    public int countMessages() throws SQLException {
         String sql = "SELECT COUNT(*) FROM messenger.messages";
-        try (Connection conn = DataSource.getInstance().getConnection();
+        try (Connection conn = dataSource.getConnection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
 

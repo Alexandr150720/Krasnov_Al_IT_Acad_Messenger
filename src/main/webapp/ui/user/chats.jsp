@@ -2,7 +2,7 @@
 pageEncoding="UTF-8"
 language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ page import="by.it_academy.jd2.mk_jd2_111_25_7.model.Message" %>
+<%@ page import="by.it_academy.jd2.mk_jd2_111_25_7.core.model.Message" %>
 <%@ page import="java.util.List" %>
 
 <html>
