@@ -1,23 +1,29 @@
 package by.it_academy.jd2.mk_jd2_111_25_7.service;
 
-public class StatisticService {
+import by.it_academy.jd2.mk_jd2_111_25_7.service.api.IMessageService;
+import by.it_academy.jd2.mk_jd2_111_25_7.service.api.IStatisticService;
+import by.it_academy.jd2.mk_jd2_111_25_7.service.api.IUserService;
 
-    private static final StatisticService instance = new StatisticService();
+public class StatisticService implements IStatisticService {
 
-    private StatisticService() {}
+    private final IUserService userService;
+    private final IMessageService messageService;
 
-    public static StatisticService getInstance() { return instance; }
+    public StatisticService(IUserService userService, IMessageService messageService) {
+        this.userService = userService;
+        this.messageService = messageService;
+    }
 
     public int getActiveUserCount() {
         return ActiveUserListener.getActiveUserCount();
     }
 
     public int getTotalUserCount() throws Exception {
-        return UserService.getInstance().countUsers();
+        return userService.countUsers();
     }
 
     public int getTotalMessageCount() throws Exception {
-        return MessageService.getInstance().countMessages();
+        return messageService.countMessages();
     }
 
 }

@@ -1,19 +1,27 @@
 package by.it_academy.jd2.mk_jd2_111_25_7.repository;
 
-import by.it_academy.jd2.mk_jd2_111_25_7.connection.DataSource;
-import by.it_academy.jd2.mk_jd2_111_25_7.model.User;
-import by.it_academy.jd2.mk_jd2_111_25_7.model.UserRole;
+//import by.it_academy.jd2.mk_jd2_111_25_7.connection.DataSource;
+import by.it_academy.jd2.mk_jd2_111_25_7.core.model.User;
+import by.it_academy.jd2.mk_jd2_111_25_7.core.model.UserRole;
 import by.it_academy.jd2.mk_jd2_111_25_7.repository.api.IUserRepository;
+import com.mchange.v2.c3p0.ComboPooledDataSource;
 
+import javax.sql.DataSource;
 import java.beans.PropertyVetoException;
 import java.sql.*;
 import java.time.LocalDateTime;
 
 public class UserRepository implements IUserRepository {
 
-    public boolean register(User user) throws PropertyVetoException, SQLException {
+    private final DataSource dataSource;
+
+    public UserRepository(ComboPooledDataSource dataSource) {
+        this.dataSource = dataSource;
+    }
+
+    public boolean register(User user) throws SQLException {
         String sql = "INSERT INTO messenger.users (login, password, full_name, birth_date, reg_date, role) VALUES (?, ?, ?, ?, ?, ?)";
-        try (Connection conn = DataSource.getInstance().getConnection();
+        try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, user.getLogin());
             ps.setString(2, user.getPassword());
@@ -28,9 +36,9 @@ public class UserRepository implements IUserRepository {
         }
     }
 
-    public User findByLogin(String login) throws SQLException, PropertyVetoException {
+    public User findByLogin(String login) throws SQLException {
         String sql = "SELECT * FROM messenger.users WHERE login = ?";
-        try (Connection conn = DataSource.getInstance().getConnection();
+        try (Connection conn = dataSource.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, login);
             try (ResultSet rs = ps.executeQuery()) {
@@ -53,9 +61,9 @@ public class UserRepository implements IUserRepository {
         return null;
     }
 
-    public int countUsers() throws SQLException, PropertyVetoException {
+    public int countUsers() throws SQLException {
         String sql = "SELECT COUNT(*) FROM messenger.users";
-        try (Connection conn = DataSource.getInstance().getConnection();
+        try (Connection conn = dataSource.getConnection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
 

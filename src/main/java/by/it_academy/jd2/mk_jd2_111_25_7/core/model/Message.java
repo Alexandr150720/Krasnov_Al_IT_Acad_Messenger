@@ -1,4 +1,4 @@
-package by.it_academy.jd2.mk_jd2_111_25_7.model;
+package by.it_academy.jd2.mk_jd2_111_25_7.core.model;
 
 import java.time.LocalDateTime;
 

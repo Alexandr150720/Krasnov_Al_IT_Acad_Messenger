@@ -1,6 +1,6 @@
 package by.it_academy.jd2.mk_jd2_111_25_7.repository.api;
 
-import by.it_academy.jd2.mk_jd2_111_25_7.model.User;
+import by.it_academy.jd2.mk_jd2_111_25_7.core.model.User;
 
 import java.beans.PropertyVetoException;
 import java.sql.SQLException;
